@@ -1,0 +1,8 @@
+Poné acá las fotos con estos nombres exactos (en .jpg).
+Si una foto no está, la página muestra el recuadro de ejemplo en su lugar.
+
+portada.jpg        -> foto grande de arriba (ramo estrella)
+ramo-grande.jpg    -> Ramo grande ($ 25.000 / promo 2x $ 45.000)
+ramo-chico.jpg     -> Ramo chico ($ 20.000 / promo 2x $ 36.000)
+
+Consejo: que sean verticales (tipo 4:5) y de unos 1200 px de ancho para que carguen rápido en el celular.

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta para imprimir · Flor de Campo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF5F3">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#A8455C;
+  --fondo:#FBF5F3;
+  --texto:#3A2A2E;
+  --suave:#6B585D;
+  --verde:#5A7560;
+  --borde:#EADBDD;
+  --borde-input:#E2C9CF;
+  --serif:'Cormorant Garamond', serif;
+  --mano:'Caveat', cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans', sans-serif;font-size:16px;line-height:1.5}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.contenedor{max-width:1000px;margin:0 auto;padding:20px 20px 64px}
+.encabezado{display:flex;align-items:center;gap:10px;padding-bottom:28px}
+.encabezado img{height:48px;width:auto}
+.encabezado span{font-family:var(--serif);font-size:26px;font-weight:600}
+h1{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1}
+.bajada{margin:0 0 28px;color:var(--suave)}
+
+.dos-col{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.col-form{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.col-tarjeta{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo label{font-weight:700;font-size:15px}
+.campo-fila{display:flex;justify-content:space-between;align-items:baseline}
+.contador{font-size:13px;color:var(--suave)}
+.input{font:inherit;font-size:16px;color:var(--texto);background:#FFFFFF;border:1.5px solid var(--borde-input);border-radius:14px;padding:13px 14px;width:100%}
+textarea.input{padding:14px;resize:vertical}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:56px;padding:14px 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:1 1 180px}
+.btn-lleno{background:var(--accent);color:#FFFFFF;border:none}
+.btn-borde{background:#FFFFFF;color:var(--accent);border:2px solid var(--accent)}
+.nota{margin:0;font-size:14px;color:var(--suave)}
+.etiqueta-prev{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--verde)}
+
+/* La tarjeta: mide 10 × 10 cm, igual en pantalla y al imprimir */
+.tarjeta{width:10cm;height:10cm;max-width:100%;padding:34px 30px 22px;border-radius:6px;background:#FFF8F6;border:1.5px solid #E9C7CF;box-shadow:0 18px 40px rgba(58, 42, 46, 0.12);position:relative;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.tarjeta-flor{position:absolute;top:10px;right:10px}
+.tarjeta-cuerpo{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-top:12px}
+.tarjeta-msg{font-family:var(--mano);font-size:30px;line-height:1.15;color:var(--texto);white-space:pre-wrap;word-break:break-word}
+.tarjeta-firma{font-family:var(--mano);font-size:26px;color:var(--accent);align-self:flex-end}
+.tarjeta-pie{border-top:1px dashed #E2C2CA;padding-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tarjeta-marca{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--accent);letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px}
+.tarjeta-marca img{height:30px;width:auto}
+.tarjeta-tel{font-size:13px;color:var(--suave);display:inline-flex;align-items:center;gap:6px}
+
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#FFFFFF}
+  .no-imprimir{display:none !important}
+  .contenedor{padding:0}
+  .dos-col{display:block}
+  .col-tarjeta{display:block}
+  .tarjeta{margin:0 auto;box-shadow:none;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <header class="encabezado no-imprimir">
+    <img src="img/logo.png" alt="" width="35" height="48">
+    <span>Flor de Campo</span>
+  </header>
+  <div class="no-imprimir">
+    <h1>Tarjeta para imprimir</h1>
+    <p class="bajada">Pegá el mensaje del pedido, revisá cómo queda y después imprimila o descargala como imagen.</p>
+  </div>
+
+  <div class="dos-col">
+    <div class="col-form no-imprimir">
+      <div class="campo">
+        <div class="campo-fila">
+          <label for="mensaje">Mensaje</label>
+          <span class="contador" id="contador">0/150</span>
+        </div>
+        <textarea id="mensaje" class="input" rows="5" maxlength="150" placeholder="Escribí o pegá la dedicatoria…"></textarea>
+      </div>
+      <div class="campo">
+        <label for="firma">De parte de</label>
+        <input id="firma" class="input" type="text" maxlength="40" placeholder="Ej: Mamá y papá">
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn-lleno" id="btn-imprimir">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"></path></svg>
+          Imprimir
+        </button>
+        <button type="button" class="btn btn-borde" id="btn-descargar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A8455C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>
+          Descargar imagen
+        </button>
+      </div>
+      <p class="nota">Al imprimir, la tarjeta sale en tamaño real (10 × 10 cm) en una hoja A4: recortala por el borde rosa. Si tu impresora la achica, elegí "Tamaño real" o "100%" en las opciones. La imagen descargada es de 1200 × 1200 px (300 dpi).</p>
+    </div>
+
+    <div class="col-tarjeta">
+      <span class="etiqueta-prev no-imprimir">Así va a quedar</span>
+      <div class="tarjeta" id="tarjeta">
+        <svg class="tarjeta-flor" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#C98393" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="44" cy="18" r="5"></circle><path d="M44 13c-2-6 6-8 5-1M49 18c6-2 8 6 1 5M44 23c2 6-6 8-5 1M39 18c-6 2-8-6-1-5"></path><path d="M40 24c-8 6-18 10-30 12M28 30c-2-5 2-8 5-6M20 33c-1-5 3-7 6-5"></path></svg>
+        <div class="tarjeta-cuerpo">
+          <span class="tarjeta-msg" id="prev-msg"></span>
+          <span class="tarjeta-firma" id="prev-firma"></span>
+        </div>
+        <div class="tarjeta-pie">
+          <span class="tarjeta-marca"><img src="img/logo.png" alt="" width="22" height="30">Flor de Campo</span>
+          <span class="tarjeta-tel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B585D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+            <span id="tel"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mismo número que en index.html
+const WHATSAPP = '5493512276760';
+
+const $ = (sel) => document.querySelector(sel);
+const numero = WHATSAPP.replace(/\D/g, '');
+const local = numero.startsWith('549') ? numero.slice(3) : numero;
+const telefono = local.length === 10 ? local.slice(0, 3) + ' ' + local.slice(3, 6) + '-' + local.slice(6) : local;
+$('#tel').textContent = telefono;
+
+const inMsg = $('#mensaje');
+const inFirma = $('#firma');
+
+// Si se abre desde el link del pedido, el mensaje viene después del # (no se envía a ningún servidor)
+const datos = new URLSearchParams(location.hash.slice(1));
+inMsg.value = (datos.get('m') || '').slice(0, 150);
+inFirma.value = (datos.get('f') || '').slice(0, 40);
+
+/* ---------- Vista previa: achica la letra si el mensaje es largo ---------- */
+function actualizar() {
+  const msg = $('#prev-msg');
+  msg.textContent = inMsg.value || 'Tu mensaje aparece acá.';
+  msg.style.color = inMsg.value ? '' : '#8E7C80';
+  $('#prev-firma').textContent = inFirma.value ? '— ' + inFirma.value : '';
+  $('#prev-firma').hidden = !inFirma.value;
+  $('#contador').textContent = inMsg.value.length + '/150';
+  const cuerpo = $('.tarjeta-cuerpo');
+  let tam = 30;
+  msg.style.fontSize = tam + 'px';
+  while (cuerpo.scrollHeight > cuerpo.clientHeight && tam > 16) {
+    tam -= 1;
+    msg.style.fontSize = tam + 'px';
+  }
+}
+inMsg.addEventListener('input', actualizar);
+inFirma.addEventListener('input', actualizar);
+document.fonts.ready.then(actualizar);
+actualizar();
+
+$('#btn-imprimir').addEventListener('click', () => window.print());
+
+/* ---------- Descargar como imagen (dibuja la tarjeta en un canvas) ---------- */
+const cargarImagen = (src) => new Promise((ok, mal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = mal; im.src = src; });
+const svgFlor = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#C98393" stroke-width="1.4" stroke-linecap="round"><circle cx="44" cy="18" r="5"/><path d="M44 13c-2-6 6-8 5-1M49 18c6-2 8 6 1 5M44 23c2 6-6 8-5 1M39 18c-6 2-8-6-1-5"/><path d="M40 24c-8 6-18 10-30 12M28 30c-2-5 2-8 5-6M20 33c-1-5 3-7 6-5"/></svg>');
+const svgWa = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B585D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>');
+
+function partirEnLineas(ctx, texto, ancho) {
+  const lineas = [];
+  texto.split('\n').forEach((parrafo) => {
+    let linea = '';
+    parrafo.split(/\s+/).forEach((palabra) => {
+      const prueba = linea ? linea + ' ' + palabra : palabra;
+      if (ctx.measureText(prueba).width > ancho && linea) { lineas.push(linea); linea = palabra; }
+      else linea = prueba;
+    });
+    lineas.push(linea);
+  });
+  return lineas;
+}
+
+async function descargar() {
+  const L = 378;                       // 10 cm en px de pantalla
+  const S = 1200 / L;                  // escala para 1200 px (300 dpi)
+  await Promise.all(['500 30px Caveat', '600 22px "Cormorant Garamond"', '400 13px "Nunito Sans"'].map((f) => document.fonts.load(f)));
+  const [flor, logo, wa] = await Promise.all([cargarImagen(svgFlor), cargarImagen('img/logo.png'), cargarImagen(svgWa)]);
+  const c = document.createElement('canvas');
+  c.width = c.height = 1200;
+  const ctx = c.getContext('2d');
+  ctx.scale(S, S);
+  // Fondo y borde
+  ctx.fillStyle = '#FFF8F6';
+  ctx.fillRect(0, 0, L, L);
+  ctx.strokeStyle = '#E9C7CF';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(0.75, 0.75, L - 1.5, L - 1.5);
+  ctx.drawImage(flor, L - 10 - 64, 10, 64, 64);
+  // Pie: línea punteada, logo + nombre y teléfono
+  const pieY = L - 22 - 62;
+  ctx.strokeStyle = '#E2C2CA';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(30, pieY); ctx.lineTo(L - 30, pieY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = '600 22px "Cormorant Garamond"';
+  const anchoMarca = 22 + 8 + ctx.measureText('Flor de Campo').width;
+  const xMarca = (L - anchoMarca) / 2;
+  ctx.drawImage(logo, xMarca, pieY + 12, 22, 30);
+  ctx.fillStyle = '#A8455C';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Flor de Campo', xMarca + 30, pieY + 28);
+  ctx.font = '400 13px "Nunito Sans"';
+  const anchoTel = 14 + 6 + ctx.measureText(telefono).width;
+  const xTel = (L - anchoTel) / 2;
+  ctx.drawImage(wa, xTel, pieY + 46, 14, 14);
+  ctx.fillStyle = '#6B585D';
+  ctx.fillText(telefono, xTel + 20, pieY + 53);
+  // Mensaje y firma, centrados en el espacio de arriba
+  const arriba = 46, abajo = pieY - 14, ancho = L - 60;
+  const firma = inFirma.value ? '— ' + inFirma.value : '';
+  let tam = 30, lineas;
+  do {
+    ctx.font = '500 ' + tam + 'px Caveat';
+    lineas = partirEnLineas(ctx, inMsg.value, ancho);
+    var alto = lineas.length * tam * 1.15 + (firma ? 12 + 30 : 0);
+    if (alto <= abajo - arriba) break;
+    tam -= 1;
+  } while (tam > 16);
+  let y = arriba + (abajo - arriba - alto) / 2;
+  ctx.fillStyle = '#3A2A2E';
+  ctx.textBaseline = 'top';
+  lineas.forEach((ln) => { ctx.fillText(ln, 30, y); y += tam * 1.15; });
+  if (firma) {
+    ctx.font = '500 26px Caveat';
+    ctx.fillStyle = '#A8455C';
+    ctx.textAlign = 'right';
+    ctx.fillText(firma, L - 30, y + 12);
+  }
+  // Bajar el archivo
+  c.toBlob((blob) => {
+    const a = document.createElement('a');
+    const nombre = (inFirma.value || 'tarjeta').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tarjeta-' + (nombre || 'flor-de-campo') + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
+}
+$('#btn-descargar').addEventListener('click', () => {
+  descargar().catch(() => alert('No se pudo armar la imagen. Si abriste el archivo desde la compu, probá desde la página publicada.'));
+});
+</script>
+</body>
+</html>

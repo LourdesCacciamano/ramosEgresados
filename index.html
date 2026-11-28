@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramos para Egresados · Flor de Campo</title>
+<meta name="description" content="Ramos para egresados, con flores de nuestro campo. Elegí el ramo, escribile la dedicatoria y pedilo por WhatsApp.">
+<meta property="og:title" content="Flor de Campo · Ramos para egresados">
+<meta property="og:description" content="Una etapa termina, otra florece. Elegí su ramo y pedilo por WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF5F3">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#A8455C;
+  --accent-oscuro:#7E2F43;
+  --fondo:#FBF5F3;
+  --texto:#3A2A2E;
+  --suave:#6B585D;
+  --verde:#5A7560;
+  --wa:#2F6B4F;
+  --borde:#EADBDD;
+  --borde-input:#E2C9CF;
+  --rosa-claro:#FBEFF1;
+  --serif:'Cormorant Garamond', serif;
+  --mano:'Caveat', cursive;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans', sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--accent)}a:hover{color:var(--accent-oscuro)}
+img{display:block;max-width:100%}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.contenedor{box-sizing:content-box;max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+.serif{font-family:var(--serif)}
+.cursiva{font-style:italic;color:var(--accent)}
+.antetitulo{font-size:14px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--verde)}
+.texto-suave{margin:0;color:var(--suave)}
+
+/* Encabezado */
+.encabezado{padding-top:20px;padding-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px}
+.logo{height:48px;width:auto}
+.marca span{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.3px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nav a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;color:var(--texto);min-height:44px;display:inline-flex;align-items:center}
+.nav a.borde{border:1.5px solid var(--borde-input);background:#FFFFFF}
+
+/* Botones */
+.btn-acento{display:inline-block;background:var(--accent);color:#FFFFFF;text-decoration:none;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px}
+
+/* Portada */
+.portada{position:relative;overflow:hidden}
+@keyframes caer{0%{transform:translateY(-40px) rotate(0deg);opacity:0}10%{opacity:.75}90%{opacity:.6}100%{transform:translateY(640px) rotate(240deg);opacity:0}}
+.petalo{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:#EBB5C1;animation:caer 12s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.petalo{display:none}}
+.portada-grid{padding-top:24px;padding-bottom:64px;display:flex;flex-wrap:wrap;align-items:center;gap:40px;position:relative}
+.portada-texto{flex:1 1 380px;min-width:0;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.portada h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(44px, 7vw, 76px);line-height:1.02}
+.portada .antetitulo{font-size:18px;letter-spacing:2.4px}
+.portada h1{font-size:clamp(33px, 10.2vw, 76px)}
+@media (max-width:480px){.pie{flex-direction:column}.pie-sep{display:none}}
+.portada-bajada{margin:0;font-size:18px;color:var(--suave);max-width:560px}
+.portada-acciones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.cuenta{display:flex;align-items:center;gap:8px}
+.cuenta-label{font-size:14px;font-weight:700;color:var(--verde);margin-right:2px}
+.cuenta-caja{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:8px 10px;background:#FFFFFF;border:1.5px solid var(--borde);border-radius:14px}
+.cuenta-num{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
+.cuenta-unidad{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+.portada-foto-col{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:24px}
+.nav-extra{margin-left:.25em}
+
+/* Celular: cuando la portada queda en una sola columna */
+@media (max-width:819px){
+  .encabezado{flex-wrap:nowrap;gap:10px}
+  .marca span{font-size:23px;white-space:nowrap}
+  .nav{margin-left:auto;flex-shrink:0}
+  .nav a.borde{font-size:13px;padding:7px 12px;min-height:36px}
+  .ante-sep{display:none}
+  .ante-fecha{display:block}
+  .portada-acciones{justify-content:center}
+}
+@media (max-width:379px){
+  .nav-extra{display:none}
+}
+@media (max-width:359px){
+  .marca span{font-size:21px}
+  .encabezado .logo{height:40px}
+}
+.portada-foto{width:100%;max-width:440px;aspect-ratio:4 / 5;border-radius:220px 220px 24px 24px;background:#F3D9DF;border:1.5px dashed #D9A9B5;color:#7E4A57}
+
+/* Fotos: si la imagen no existe se ve el recuadro de ejemplo */
+.foto{position:relative;overflow:hidden;display:block}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-vacia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;font-weight:600}
+.foto-vacia small{font-size:14px;font-weight:400}
+
+/* Pasos */
+.pasos{padding-bottom:80px;display:flex;flex-direction:column;gap:72px}
+.paso{display:flex;flex-direction:column;gap:24px}
+.paso-titulo{display:flex;align-items:center;gap:14px}
+.paso-num{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+h2{margin:0;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1}
+
+/* Paso 1: ramos */
+.grilla-ramos{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:20px}
+.ramo-nota{font-size:13px;color:var(--suave);font-weight:600}
+.opciones-precio{display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:2px solid var(--accent);border-radius:22px;padding:20px 22px}
+.tamanos{display:grid;grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));gap:10px;margin-top:4px}
+.tamano{min-height:60px;padding:10px 14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px}
+.tamano b{font-size:18px}
+.ramo{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#FFFFFF;border:2px solid var(--borde);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.ramo[data-elegido="true"]{border-color:var(--accent)}
+/* Carrusel de fotos dentro de la tarjeta */
+.ramo-foto img.slide{opacity:0;transition:opacity .6s ease}
+.ramo-foto img.slide.activa{opacity:1}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:rgba(255, 255, 255, 0.85);color:var(--texto);font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 4px 12px rgba(58, 42, 46, 0.15)}
+.flecha.izq{left:8px}.flecha.der{right:8px}
+.flecha:hover{background:#FFFFFF}
+.puntos{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.puntos span{width:8px;height:8px;border-radius:50%;background:rgba(255, 255, 255, 0.7);box-shadow:0 0 0 1px rgba(58, 42, 46, 0.15);transition:background .3s, transform .3s}
+.puntos span.activo{background:var(--accent);transform:scale(1.2)}
+.ramo-foto{width:100%;aspect-ratio:4 / 5;border-radius:14px;color:var(--suave);font-size:14px}
+.ramo-foto .foto-vacia{gap:6px;padding:12px}
+.portada-foto .foto-vacia{gap:10px;padding:24px}
+.portada-foto .foto-vacia span{font-weight:700}
+.ramo-info{padding:0 6px;display:flex;flex-direction:column;gap:4px}
+.ramo-nombre{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.ramo-flores{font-size:14px;color:var(--verde);font-weight:600}
+.ramo-frase{font-size:15px;color:var(--suave);font-style:italic}
+.ramo-pie{padding:0 6px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ramo-precio{font-weight:700;font-size:18px;display:flex;flex-direction:column;line-height:1.25}
+.ramo-promo{font-size:15px;color:var(--accent)}
+.nota-precio{margin:-8px 0 0;font-size:15px;color:var(--suave);font-style:italic}
+.ramo-chip{font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:#F6ECEE;color:var(--texto)}
+.ramo-chip{font-family:inherit;border:none;cursor:pointer}
+.ramo[data-elegido="true"] .ramo-chip{background:var(--accent);color:#FFFFFF}
+/* Botones de compra dentro de la tarjeta */
+.ramo-opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 6px 6px}
+.ramo-op{font:inherit;cursor:pointer;min-height:64px;padding:10px 8px;border-radius:14px;border:2px solid var(--borde-input);background:#FFFFFF;color:var(--texto);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ramo-op span{font-size:13px;font-weight:600;color:var(--suave)}
+.ramo-op b{font-size:18px}
+.ramo-op:hover{border-color:var(--accent)}
+.ramo-op[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.ramo-op[aria-pressed="true"] span{color:#FFFFFF}
+
+/* Paso 2: dedicatoria */
+.dos-col{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.col-form{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.col-tarjeta{flex:1 1 340px;min-width:0;display:flex;justify-content:center}
+.check{font:inherit;align-self:flex-start;cursor:pointer;background:transparent;border:none;padding:6px 0;display:flex;align-items:center;gap:10px;color:var(--texto);font-weight:600;min-height:44px}
+.check-caja{box-sizing:content-box;width:22px;height:22px;border-radius:6px;border:2px solid #B9A3A8;background:#FFFFFF;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.check[aria-pressed="true"] .check-caja{background:var(--accent)}
+.bloque{display:flex;flex-direction:column;gap:20px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo label,.etiqueta{font-weight:700;font-size:15px}
+.campo-fila{display:flex;justify-content:space-between;align-items:baseline}
+.contador{font-size:13px;color:var(--suave)}
+.frases{display:flex;flex-wrap:wrap;gap:8px}
+.frase{font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px dashed #D9A9B5;background:#FFFFFF;color:var(--texto);text-align:left}
+.input{font:inherit;font-size:16px;color:var(--texto);background:#FFFFFF;border:1.5px solid var(--borde-input);border-radius:14px;padding:13px 14px;width:100%}
+textarea.input{padding:14px;resize:vertical}
+.aviso{margin:0;padding:16px;background:#FFFFFF;border-radius:14px;border:1.5px solid var(--borde);color:var(--suave)}
+.tarjeta-wrap{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.tarjeta-label{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--verde)}
+.tarjeta{width:100%;min-height:380px;padding:34px 30px 22px;border-radius:6px;background:#FFF8F6;border:1.5px solid #E9C7CF;box-shadow:0 18px 40px rgba(58, 42, 46, 0.12);transform:rotate(-1.5deg);position:relative;display:flex;flex-direction:column;gap:14px}
+.tarjeta-flor{position:absolute;top:10px;right:10px}
+.tarjeta-cuerpo{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-top:18px}
+.tarjeta-msg{font-family:var(--mano);font-size:30px;line-height:1.15;color:#8E7C80;white-space:pre-wrap;word-break:break-word}
+.tarjeta-msg.escrito{color:var(--texto)}
+.tarjeta-firma{font-family:var(--mano);font-size:26px;color:var(--accent);align-self:flex-end}
+.tarjeta-pie{border-top:1px dashed #E2C2CA;padding-top:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tarjeta-marca{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--accent);letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px}
+.tarjeta-logo{height:30px;width:auto}
+.tarjeta-tel{font-size:13px;color:var(--suave);display:inline-flex;align-items:center;gap:6px}
+
+/* Paso 3: retiro */
+.retiro-nota{margin:-8px 0 0;font-size:16px;color:var(--suave)}
+.col-retiro{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.dias{display:flex;gap:12px;flex-wrap:wrap}
+.opcion{font:inherit;cursor:pointer;border:2px solid var(--borde-input);background:#FFFFFF;color:var(--texto)}
+.opcion[aria-pressed="true"]{border-color:var(--accent);background:var(--rosa-claro)}
+.dia{flex:1 1 110px;min-height:64px;padding:12px 16px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+.dia b{font-weight:700}
+.dia span{font-size:14px;color:var(--suave)}
+.input-hora{max-width:240px;min-height:64px;font-weight:700;font-size:18px;cursor:text}
+.hora-ayuda{font-size:14px;color:var(--suave)}
+.hora-ayuda.error{color:var(--accent);font-weight:700}
+
+/* Total */
+.total{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1.5px dashed var(--borde);padding-top:22px}
+.total-texto{display:flex;flex-direction:column;gap:2px}
+.total-label{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--verde)}
+.total-detalle{font-size:14px;color:var(--suave)}
+.total-monto{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
+
+.sena-fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:-14px;padding:14px 18px;border-radius:16px;background:var(--rosa-claro);font-size:15px;color:var(--suave)}
+.sena-fila b{color:var(--texto);white-space:nowrap}
+.sena-monto,.sena-caja-fila b,.total-monto{white-space:nowrap}
+
+/* Cartel de la seña */
+.modal{border:none;border-radius:28px;padding:0;width:calc(100% - 32px);max-width:520px;max-height:calc(100% - 32px);overflow:auto;background:#FFFFFF;color:var(--texto);box-shadow:0 30px 80px rgba(58, 42, 46, 0.25)}
+.modal::backdrop{background:rgba(58, 42, 46, 0.45)}
+.modal[open]{animation:modal-entra .35s cubic-bezier(.2, .7, .2, 1)}
+@keyframes modal-entra{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.modal[open]{animation:none}}
+.modal-cuerpo{position:relative;padding:clamp(22px, 5vw, 36px);display:flex;flex-direction:column;gap:20px}
+.modal-top{display:flex;flex-direction:column;gap:8px;padding-right:36px}
+.modal-cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:#F6ECEE;color:var(--texto);font-size:26px;line-height:1;cursor:pointer}
+.sena-caja{background:var(--rosa-claro);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.sena-caja-fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.sena-caja-fila.chica{font-size:14px;font-weight:400;color:var(--suave)}
+.sena-caja-fila.chica b{color:var(--texto)}
+.sena-monto{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;color:var(--accent)}
+.pago{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--borde);border-radius:18px;padding:18px 20px}
+.pago-alias{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px dashed var(--borde)}
+.pago-dato{display:flex;flex-direction:column;gap:0}
+.pago-dato span{font-size:13px;color:var(--suave)}
+.pago-dato b{font-size:16px;word-break:break-word}
+.pago-alias .pago-dato b{font-size:20px}
+.btn-copiar{font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--accent);background:#FFFFFF;color:var(--accent)}
+.btn-copiar.ok{background:var(--accent);color:#FFFFFF}
+.comprobante{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#EEF5F1;color:#2B4A3B;font-size:15px}
+.comprobante svg{flex-shrink:0;margin-top:2px}
+.modal .btn-wa,.modal .btn-falta{flex:none;width:100%}
+
+/* Aparición al bajar: cada elemento baja suave desde arriba */
+.js-revelar .revelar{opacity:0;transform:translateY(-28px);transition:opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1)}
+.js-revelar .revelar.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-revelar .revelar{opacity:1;transform:none;transition:none}}
+
+/* Paso 4: datos */
+.datos{display:flex;flex-wrap:wrap;gap:16px 24px}
+.datos .campo{flex:1 1 260px;min-width:0}
+
+/* Resumen */
+.resumen{background:#FFFFFF;border:1.5px solid var(--borde);border-radius:28px;padding:clamp(22px, 4vw, 44px);display:flex;flex-direction:column;gap:28px}
+.resumen-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:18px 28px}
+.resumen-item{display:flex;flex-direction:column;gap:2px}
+.resumen-item span:first-child{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--verde)}
+.resumen-item span:last-child{font-weight:600;word-break:break-word}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.btn-wa{font:inherit;border:none;cursor:pointer;flex:2 1 300px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#FFFFFF;text-decoration:none;font-weight:700;font-size:18px;padding:18px 24px;border-radius:999px;min-height:60px;text-align:center}
+.btn-falta{font:inherit;flex:2 1 300px;background:#E9E1E3;color:var(--suave);border:none;font-weight:700;font-size:17px;padding:18px 24px;border-radius:999px;min-height:60px;cursor:not-allowed}
+.btn-consulta{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#FFFFFF;color:var(--wa);border:2px solid var(--wa);text-decoration:none;font-weight:700;font-size:17px;padding:16px 22px;border-radius:999px;min-height:60px;text-align:center}
+.nota{margin:0;font-size:14px;color:var(--suave)}
+
+/* Colores de los recuadros de ejemplo */
+.t-rosa{background:#F6DDE2;color:#7E4A57}
+.t-lila{background:#ECE6F2;color:#5E4E73}
+.t-durazno{background:#FAE5D3;color:#7A5230}
+.t-verde{background:#E3EBE3;color:#4A6150}
+.t-arena{background:#F2EBDC;color:#6E5A33}
+.foto.punteado{border:1.5px dashed #D9A9B5}
+.foto.punteado.t-verde{border-color:#A9BEAD}
+.foto.punteado.t-lila{border-color:#BDB0CF}
+.foto.punteado.t-durazno{border-color:#DDB48F}
+.foto.punteado.t-arena{border-color:#CDBB95}
+
+.pie{border-top:1px solid var(--borde);padding:28px 20px 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;font-size:14px;color:var(--suave)}
+.pie-marca{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--accent)}
+.pie-marca img{height:30px;width:auto}
+.pie-sep{color:var(--borde-input);font-size:20px}
+.pie-tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;font-size:16px;font-weight:600;color:var(--suave);text-decoration:none}
+.pie-tel:hover{color:var(--wa)}
+
+</style>
+</head>
+<body>
+
+<header class="contenedor encabezado">
+  <div class="marca">
+    <img class="logo" src="img/logo.png" alt="" width="35" height="48">
+    <span>Flor de Campo</span>
+  </div>
+  <nav class="nav" aria-label="Principal">
+    <a href="#" class="borde js-consulta" target="_blank" rel="noopener">¿Consultas?<span class="nav-extra"> Escribinos</span></a>
+  </nav>
+</header>
+
+<section class="portada">
+  <span class="petalo" aria-hidden="true" style="left:6%;animation-delay:0s"></span>
+  <span class="petalo" aria-hidden="true" style="left:22%;animation-delay:4s;width:10px;height:13px"></span>
+  <span class="petalo" aria-hidden="true" style="left:48%;animation-delay:7s"></span>
+  <span class="petalo" aria-hidden="true" style="left:71%;animation-delay:2s;width:11px;height:14px"></span>
+  <span class="petalo" aria-hidden="true" style="left:90%;animation-delay:9s"></span>
+  <div class="contenedor portada-grid">
+    <div class="portada-texto">
+      <div class="antetitulo">Egresados 2026 🎓</div>
+      <h1>Una etapa termina,<br><span class="cursiva">otra florece.</span></h1>
+      <p class="portada-bajada">Celebrá su egreso con flores. Elegí el ramo, escribile unas palabras y pasalo a retirar el día y horario que más te quede cómodo. Armado a mano, con flores de nuestro campo.</p>
+      <div class="portada-acciones">
+        <a href="#armar" class="btn-acento">Armar mi ramo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="armar" class="contenedor pasos">
+
+  <section class="paso">
+    <div class="paso-titulo"><span class="paso-num">1</span><h2>Elegí su ramo</h2></div>
+    <div class="grilla-ramos" id="ramos"></div>
+    <p class="nota-precio">El precio varía según la cantidad de flores.</p>
+  </section>
+
+  <section class="paso">
+    <div class="paso-titulo"><span class="paso-num">2</span><h2>Escribile la dedicatoria</h2></div>
+    <p class="retiro-nota">La tarjeta con dedicatoria tiene un costo adicional de <b class="js-precio-tarjeta"></b>. Si no la querés, marcá “Prefiero sin tarjeta”.</p>
+    <div class="dos-col">
+      <div class="col-form">
+        <button type="button" class="check" id="sin-tarjeta" aria-pressed="false">
+          <span class="check-caja" aria-hidden="true"></span>
+          Prefiero sin tarjeta
+        </button>
+        <div class="bloque" id="con-tarjeta">
+          <div class="campo" style="gap:10px">
+            <span class="etiqueta">¿No sabés qué poner? Tocá una idea</span>
+            <div class="frases" id="frases"></div>
+          </div>
+          <div class="campo">
+            <div class="campo-fila">
+              <label for="dedicatoria">Tu mensaje</label>
+              <span class="contador" id="contador">0/150</span>
+            </div>
+            <textarea id="dedicatoria" class="input" rows="4" maxlength="150" placeholder="Escribí lo que le querés decir…"></textarea>
+          </div>
+          <div class="campo">
+            <label for="firma">De parte de</label>
+            <input id="firma" class="input" type="text" maxlength="40" placeholder="Ej: Mamá y papá">
+          </div>
+        </div>
+        <p class="aviso" id="aviso-sin-tarjeta" hidden>Perfecto, el ramo va sin tarjeta así se la escribís vos de puño y letra.</p>
+      </div>
+      <div class="col-tarjeta" id="col-tarjeta">
+        <div class="tarjeta-wrap">
+          <span class="tarjeta-label">Así va a quedar</span>
+          <div class="tarjeta" aria-live="polite">
+            <svg class="tarjeta-flor" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#C98393" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="44" cy="18" r="5"></circle><path d="M44 13c-2-6 6-8 5-1M49 18c6-2 8 6 1 5M44 23c2 6-6 8-5 1M39 18c-6 2-8-6-1-5"></path><path d="M40 24c-8 6-18 10-30 12M28 30c-2-5 2-8 5-6M20 33c-1-5 3-7 6-5"></path></svg>
+            <div class="tarjeta-cuerpo">
+              <span class="tarjeta-msg" id="prev-msg">Tu mensaje aparece acá, tal cual lo va a leer.</span>
+              <span class="tarjeta-firma" id="prev-firma">— tu nombre</span>
+            </div>
+            <div class="tarjeta-pie">
+              <span class="tarjeta-marca"><img class="tarjeta-logo" src="img/logo.png" alt="" width="22" height="30">Flor de Campo</span>
+              <span class="tarjeta-tel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B585D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+                <span id="tel-tarjeta">[Tu número]</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paso">
+    <div class="paso-titulo"><span class="paso-num">3</span><h2>¿Cuándo lo retirás?</h2></div>
+    <p class="retiro-nota">Elegí el día y el horario en que lo pasás a buscar.</p>
+    <div class="dos-col" style="gap:28px;align-items:stretch">
+      <div class="col-retiro">
+        <label class="etiqueta" for="fecha">Día</label>
+        <input id="fecha" class="input input-hora" type="date">
+        <span class="hora-ayuda" id="fecha-ayuda"></span>
+      </div>
+      <div class="col-retiro">
+        <label class="etiqueta" for="hora">Horario</label>
+        <input id="hora" class="input input-hora" type="time" step="300">
+        <span class="hora-ayuda" id="hora-ayuda"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="paso">
+    <div class="paso-titulo"><span class="paso-num">4</span><h2>Tus datos</h2></div>
+    <div class="datos">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" class="input" type="text" autocomplete="given-name" placeholder="Tu nombre">
+      </div>
+      <div class="campo">
+        <label for="apellido">Apellido</label>
+        <input id="apellido" class="input" type="text" autocomplete="family-name" placeholder="Tu apellido">
+      </div>
+    </div>
+    <p class="nota">Con estos datos identificamos tu pedido cuando lo vengas a retirar.</p>
+  </section>
+
+  <section class="resumen">
+    <h2>Tu pedido</h2>
+    <div class="resumen-grid">
+      <div class="resumen-item"><span>Ramo</span><span id="res-ramo"></span></div>
+      <div class="resumen-item"><span>Tarjeta</span><span id="res-tarjeta"></span></div>
+      <div class="resumen-item"><span>Retiro</span><span id="res-retiro"></span></div>
+      <div class="resumen-item"><span>A nombre de</span><span id="res-cliente"></span></div>
+    </div>
+    <div class="total">
+      <div class="total-texto">
+        <span class="total-label">Total</span>
+        <span class="total-detalle" id="res-detalle"></span>
+      </div>
+      <span class="total-monto" id="res-total"></span>
+    </div>
+    <div class="sena-fila">
+      <span>Seña para confirmar (<span class="js-porcentaje"></span>): <b id="res-sena"></b></span>
+      <span>Resto al retirar: <b id="res-resto"></b></span>
+    </div>
+    <div class="acciones">
+      <button type="button" id="btn-pedido" class="btn-wa" aria-haspopup="dialog" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+        Enviar mi pedido por WhatsApp
+      </button>
+      <button type="button" id="btn-falta" class="btn-falta" disabled></button>
+      <a href="#" class="btn-consulta js-consulta" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4V14M12 17.2v.1"></path></svg>
+        Tengo una consulta
+      </a>
+    </div>
+    <p class="nota">Para confirmar el pedido se abona una seña del <span class="js-porcentaje"></span> por transferencia. Al tocar el botón te mostramos los datos para transferir y después se abre WhatsApp con tu pedido ya escrito.</p>
+  </section>
+
+  <dialog class="modal" id="modal-sena" aria-labelledby="modal-titulo">
+    <div class="modal-cuerpo">
+      <button type="button" class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
+      <div class="modal-top">
+        <span class="antetitulo">Último paso</span>
+        <h2 id="modal-titulo">Confirmá con la seña</h2>
+        <p class="texto-suave">Para reservar tu ramo pedimos una seña del <span class="js-porcentaje"></span> por transferencia. El resto lo abonás cuando lo retirás.</p>
+      </div>
+
+      <div class="sena-caja">
+        <div class="sena-caja-fila"><span>Seña a transferir</span><span class="sena-monto" id="modal-sena-monto"></span></div>
+        <div class="sena-caja-fila chica"><span>Total del pedido</span><b id="modal-total"></b></div>
+        <div class="sena-caja-fila chica"><span>Resto al retirar</span><b id="modal-resto"></b></div>
+      </div>
+
+      <div class="pago">
+        <span class="etiqueta">Datos para transferir</span>
+        <div class="pago-alias">
+          <div class="pago-dato"><span>Alias</span><b id="pago-alias"></b></div>
+          <button type="button" class="btn-copiar" id="btn-copiar">Copiar alias</button>
+        </div>
+        <div class="pago-dato"><span>Titular</span><b id="pago-titular"></b></div>
+        <div class="pago-dato"><span>Banco / billetera</span><b id="pago-banco"></b></div>
+      </div>
+
+      <button type="button" class="check" id="check-transferi" aria-pressed="false">
+        <span class="check-caja" aria-hidden="true"></span>
+        Ya transferí la seña
+      </button>
+
+      <div class="comprobante">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.8 8.8a5 5 0 0 1-7.1-7.1l8.8-8.8a3.3 3.3 0 0 1 4.7 4.7l-8.8 8.8a1.7 1.7 0 0 1-2.4-2.4l8.1-8.1"></path></svg>
+        <span><b>Mandanos el comprobante por WhatsApp.</b> Al tocar el botón se abre el chat con tu pedido escrito. Ahí tocá el clip 📎 o la cámara y adjuntá la captura de la transferencia.</span>
+      </div>
+
+      <a href="#" id="btn-enviar-final" class="btn-wa" target="_blank" rel="noopener" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+        Enviar todo por WhatsApp
+      </a>
+      <button type="button" id="btn-enviar-falta" class="btn-falta" disabled>Marcá que ya transferiste la seña</button>
+    </div>
+  </dialog>
+
+</main>
+
+<footer class="pie">
+  <span class="pie-marca"><img src="img/logo.png" alt="" width="22" height="30">Flor de Campo</span>
+  <span class="pie-sep" aria-hidden="true">|</span>
+  <a href="#" class="pie-tel js-consulta" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+    <span id="pie-tel"></span>
+  </a>
+</footer>
+
+<script>
+/* =====================================================================
+   DATOS PARA PERSONALIZAR
+   Cambiá solo lo que está entre comillas. Las fotos van en la carpeta
+   "img" con el nombre indicado; si una foto no está, se ve el recuadro
+   de ejemplo en su lugar.
+   ===================================================================== */
+const CONFIG = {
+  // Número de WhatsApp con código de país, sin espacios ni signos.
+  // Ejemplo Argentina: 549 + característica sin 0 + número sin 15 → 5493511234567
+  whatsapp: '5493512276760',
+
+
+
+  // Precios: solo el número, sin $ ni puntos (ej: 25000).
+  // Cada ramo tiene sus opciones: 1 ramo o la promo de 2.
+  ramos: [
+    { id: 'grande', nombre: 'Ramo grande', flores: '', frase: 'Para celebrar en grande.', foto: 'img/ramo-grande.jpg', tinte: '#F6DDE2',
+      opciones: [
+        { id: '1', etiqueta: '1 ramo', precio: 25000, cantidad: 1 },
+        { id: '2', etiqueta: 'Promo 2 ramos', precio: 45000, cantidad: 2 }
+      ] },
+    { id: 'chico', nombre: 'Ramo chico', flores: '', frase: 'Un detalle que dice mucho.', foto: 'img/ramo-chico.jpg', tinte: '#ECE6F2',
+      opciones: [
+        { id: '1', etiqueta: '1 ramo', precio: 20000, cantidad: 1 },
+        { id: '2', etiqueta: 'Promo 2 ramos', precio: 36000, cantidad: 2 }
+      ] }
+  ],
+
+  // Costo adicional de la tarjeta con dedicatoria
+  precioTarjeta: 1500,
+
+  // Seña para confirmar el pedido y datos para la transferencia
+  porcentajeSena: 50,
+  pago: {
+    alias: 'lu.mp19',
+    titular: 'Lourdes Mailen Cacciamano',
+    banco: 'Mercado Pago'
+  },
+
+  // Días de retiro: desde mañana hasta esta fecha (formato AAAA-MM-DD). Vacío = sin límite.
+  fechaHasta: '2026-12-31',
+
+  // Rango en el que se puede retirar (formato 24 h, HH:MM)
+  horarioDesde: '09:00',
+  horarioHasta: '20:00',
+
+  frases: [
+    '¡Felicitaciones, lo lograste!',
+    'Orgullosos de vos, hoy y siempre.',
+    'Una etapa termina, otra florece.',
+    'Lo mejor está por venir. ¡Felicidades!'
+  ],
+
+  mensajeConsulta: '¡Hola! Tengo una consulta sobre los ramos para egresados.'
+};
+/* ===================================================================== */
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iconoFoto = (tam, trazo) => '<svg width="' + tam + '" height="' + tam + '" viewBox="0 0 24 24" fill="none" stroke="' + trazo + '" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 9"></path></svg>';
+
+const plata = (n) => (typeof n === 'number' ? '$\u00a0' + n.toLocaleString('es-AR') : '$\u00a0[PRECIO]');
+
+const numero = CONFIG.whatsapp.replace(/\D/g, '');
+const waLink = (texto) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+
+const NOMBRES_DIA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const NOMBRES_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const aISO = (f) => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0');
+const manana = new Date();
+manana.setDate(manana.getDate() + 1);
+const fechaDesde = aISO(manana);
+// "2026-11-28" → "Sábado 28 de noviembre"
+const fechaLinda = (iso) => { const [a, m, d] = iso.split('-').map(Number); const f = new Date(a, m - 1, d); return NOMBRES_DIA[f.getDay()] + ' ' + d + ' de ' + NOMBRES_MES[m - 1]; };
+
+const estado = { ramo: null, opcion: null, msg: '', firma: '', sinTarjeta: false, fecha: '', hora: '', nombre: '', apellido: '' };
+
+/* ---------- Datos fijos del local ---------- */
+document.querySelectorAll('.js-consulta').forEach((a) => { a.href = waLink(CONFIG.mensajeConsulta); });
+document.querySelectorAll('.js-precio-tarjeta').forEach((el) => { el.textContent = plata(CONFIG.precioTarjeta); });
+
+let telVisible = '[Tu número]';
+if (!/x/i.test(CONFIG.whatsapp) && numero.length >= 8) {
+  const local = numero.startsWith('549') ? numero.slice(3) : numero;
+  telVisible = local.length === 10 ? local.slice(0, 3) + ' ' + local.slice(3, 6) + '-' + local.slice(6) : local;
+}
+$('#tel-tarjeta').textContent = telVisible;
+$('#pie-tel').textContent = telVisible;
+
+/* ---------- Armado de listas ---------- */
+function crearBoton(clase, html, alTocar) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = clase;
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = html;
+  b.addEventListener('click', alTocar);
+  return b;
+}
+
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const botonesRamo = CONFIG.ramos.map((r) => {
+  const fotos = r.fotos || [r.foto];
+  const varias = fotos.length > 1;
+  const card = document.createElement('div');
+  card.className = 'ramo';
+  card.dataset.id = r.id;
+  card.innerHTML =
+    '<span class="foto ramo-foto" style="background:' + esc(r.tinte) + '">' +
+      '<span class="foto-vacia">' + iconoFoto(32, '#8C6A72') + '<span>Foto: ' + esc(r.nombre) + '</span></span>' +
+      fotos.map((f, i) => '<img src="' + esc(f) + '" alt="' + esc(r.nombre) + (varias ? ', foto ' + (i + 1) + ' de ' + fotos.length : '') + '"' +
+        (varias ? ' class="slide' + (i === 0 ? ' activa' : '') + '"' : '') + ' loading="lazy" onerror="this.remove()">').join('') +
+      (varias
+        ? '<button type="button" class="flecha izq" aria-label="Foto anterior">‹</button>' +
+          '<button type="button" class="flecha der" aria-label="Foto siguiente">›</button>' +
+          '<span class="puntos" aria-hidden="true">' + fotos.map((_, i) => '<span' + (i === 0 ? ' class="activo"' : '') + '></span>').join('') + '</span>'
+        : '') +
+    '</span>' +
+    '<span class="ramo-info">' +
+      '<span class="ramo-nombre">' + esc(r.nombre) + '</span>' +
+      (r.flores ? '<span class="ramo-flores">' + esc(r.flores) + '</span>' : '') +
+      '<span class="ramo-frase">' + esc(r.frase) + '</span>' +
+      (r.nota ? '<span class="ramo-nota">' + esc(r.nota) + '</span>' : '') +
+    '</span>' +
+    // Botones de compra: cada uno o la promo
+    '<span class="ramo-opciones">' + r.opciones.map((o) =>
+      '<button type="button" class="ramo-op" data-op="' + esc(o.id) + '" aria-pressed="false" aria-label="' + esc(r.nombre + ', ' + o.etiqueta + ', ' + plata(o.precio)) + '">' +
+        '<span>' + (o.cantidad === 1 ? 'Cada uno' : 'Promo ' + o.cantidad + 'x') + '</span><b>' + esc(plata(o.precio)) + '</b>' +
+      '</button>').join('') + '</span>';
+  card.querySelectorAll('.ramo-op').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    estado.ramo = r.id;
+    estado.opcion = b.dataset.op;
+    actualizar();
+  }));
+  // Tocar el resto de la tarjeta elige "cada uno"
+  card.addEventListener('click', () => {
+    if (estado.ramo !== r.id) estado.opcion = r.opciones[0].id;
+    estado.ramo = r.id;
+    actualizar();
+  });
+  if (varias) armarCarrusel(card.querySelector('.ramo-foto'));
+  $('#ramos').appendChild(card);
+  return card;
+});
+
+// Carrusel de fotos: pasa solo cada 3,5 s y se puede mover con las flechas
+function armarCarrusel(caja) {
+  let actual = 0;
+  let reloj = null;
+  const mostrar = (n) => {
+    const slides = caja.querySelectorAll('img.slide');   // las que no cargaron ya no están
+    if (!slides.length) return;
+    actual = (n + slides.length) % slides.length;
+    slides.forEach((im, i) => im.classList.toggle('activa', i === actual));
+    caja.querySelectorAll('.puntos span').forEach((p, i) => { p.classList.toggle('activo', i === actual); p.hidden = i >= slides.length; });
+  };
+  const arrancar = () => { if (!quieto) { clearInterval(reloj); reloj = setInterval(() => mostrar(actual + 1), 3500); } };
+  caja.querySelector('.izq').addEventListener('click', (e) => { e.stopPropagation(); mostrar(actual - 1); arrancar(); });
+  caja.querySelector('.der').addEventListener('click', (e) => { e.stopPropagation(); mostrar(actual + 1); arrancar(); });
+  // Deslizar con el dedo en el celular
+  let x0 = null;
+  caja.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  caja.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { mostrar(actual + (dx < 0 ? 1 : -1)); arrancar(); }
+    x0 = null;
+  });
+  arrancar();
+}
+
+const opcionDe = (r) => r.opciones.find((o) => o.id === estado.opcion) || r.opciones[0];
+
+CONFIG.frases.forEach((t) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'frase';
+  b.textContent = t;
+  b.addEventListener('click', () => { estado.msg = t; $('#dedicatoria').value = t; actualizar(); });
+  $('#frases').appendChild(b);
+});
+
+const inputFecha = $('#fecha');
+inputFecha.min = fechaDesde;
+if (CONFIG.fechaHasta) inputFecha.max = CONFIG.fechaHasta;
+inputFecha.addEventListener('input', (e) => { estado.fecha = e.target.value; actualizar(); });
+
+const inputHora = $('#hora');
+inputHora.min = CONFIG.horarioDesde;
+inputHora.max = CONFIG.horarioHasta;
+const sinCero = (h) => h.replace(/^0/, '');
+const textoRango = 'Escribí la hora a la que pasás. Retiros de ' + sinCero(CONFIG.horarioDesde) + ' a ' + sinCero(CONFIG.horarioHasta) + ' hs.';
+
+/* ---------- Campos de texto ---------- */
+$('#dedicatoria').addEventListener('input', (e) => { estado.msg = e.target.value.slice(0, 150); actualizar(); });
+$('#firma').addEventListener('input', (e) => { estado.firma = e.target.value; actualizar(); });
+$('#nombre').addEventListener('input', (e) => { estado.nombre = e.target.value; actualizar(); });
+$('#apellido').addEventListener('input', (e) => { estado.apellido = e.target.value; actualizar(); });
+inputHora.addEventListener('input', (e) => { estado.hora = e.target.value; actualizar(); });
+$('#sin-tarjeta').addEventListener('click', () => { estado.sinTarjeta = !estado.sinTarjeta; actualizar(); });
+
+/* ---------- Actualizar pantalla ---------- */
+function marcar(botones, idElegido) {
+  botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === idElegido)));
+}
+
+function actualizar() {
+  const s = estado;
+  const ramoSel = CONFIG.ramos.find((r) => r.id === s.ramo);
+
+  botonesRamo.forEach((card) => {
+    const si = card.dataset.id === s.ramo;
+    card.dataset.elegido = String(si);
+    card.querySelectorAll('.ramo-op').forEach((b) => b.setAttribute('aria-pressed', String(si && b.dataset.op === s.opcion)));
+  });
+
+  // Fecha de retiro: desde mañana y hasta la fecha límite
+  const fechaFuera = !!s.fecha && (s.fecha < fechaDesde || (CONFIG.fechaHasta && s.fecha > CONFIG.fechaHasta));
+  const fechaOk = !!s.fecha && !fechaFuera;
+  const ayudaFecha = $('#fecha-ayuda');
+  ayudaFecha.textContent = fechaFuera ? 'Elegí un día a partir de mañana' + (CONFIG.fechaHasta ? ' y hasta el ' + fechaLinda(CONFIG.fechaHasta) : '') + '.'
+    : (fechaOk ? fechaLinda(s.fecha) : 'Tocá para elegir el día en el calendario.');
+  ayudaFecha.classList.toggle('error', fechaFuera);
+  inputFecha.setAttribute('aria-invalid', String(fechaFuera));
+
+  // Opción elegida del ramo: cada uno o promo de 2
+  const opcionSel = ramoSel ? opcionDe(ramoSel) : null;
+  const precioRamo = opcionSel ? opcionSel.precio : null;
+  const ramoNombre = ramoSel ? ramoSel.nombre + (opcionSel.cantidad > 1 ? ' · ' + opcionSel.etiqueta : '') : '';
+
+  // Horario escrito: tiene que estar dentro del rango de retiro
+  const horaFuera = !!s.hora && (s.hora < CONFIG.horarioDesde || s.hora > CONFIG.horarioHasta);
+  const horaOk = !!s.hora && !horaFuera;
+  const ayuda = $('#hora-ayuda');
+  ayuda.textContent = horaFuera ? 'Ese horario está fuera del rango. ' + textoRango.replace('Escribí la hora a la que pasás. ', '') : textoRango;
+  ayuda.classList.toggle('error', horaFuera);
+  inputHora.setAttribute('aria-invalid', String(horaFuera));
+
+  // Dedicatoria
+  const checkSin = $('#sin-tarjeta');
+  checkSin.setAttribute('aria-pressed', String(s.sinTarjeta));
+  checkSin.querySelector('.check-caja').textContent = s.sinTarjeta ? '✓' : '';
+  $('#con-tarjeta').hidden = s.sinTarjeta;
+  $('#col-tarjeta').hidden = s.sinTarjeta;
+  $('#aviso-sin-tarjeta').hidden = !s.sinTarjeta;
+  $('#contador').textContent = s.msg.length + '/150';
+  const prevMsg = $('#prev-msg');
+  prevMsg.textContent = s.msg || 'Tu mensaje aparece acá, tal cual lo va a leer.';
+  prevMsg.classList.toggle('escrito', !!s.msg);
+  $('#prev-firma').textContent = '— ' + (s.firma || 'tu nombre');
+
+  // Resumen
+  const retiroTxt = (fechaOk ? fechaLinda(s.fecha) : 'Día a elegir') + (horaOk ? ', a las ' + sinCero(s.hora) + ' hs' : '');
+  const cliente = (s.nombre.trim() + ' ' + s.apellido.trim()).trim();
+  const tarjetaTxt = s.sinTarjeta ? 'Sin tarjeta'
+    : (s.msg ? '“' + s.msg + '”' + (s.firma ? ' — ' + s.firma : '') : 'Todavía sin mensaje');
+  $('#res-ramo').textContent = ramoSel ? ramoNombre : 'Todavía no elegiste';
+  $('#res-tarjeta').textContent = tarjetaTxt;
+  $('#res-retiro').textContent = fechaOk && horaOk ? retiroTxt : (fechaOk ? retiroTxt + ' (falta el horario)' : (horaOk ? 'Falta elegir el día' : 'Falta elegir día y horario'));
+  $('#res-cliente').textContent = cliente || 'Falta completar';
+
+  // Total: ramo + tarjeta (si la lleva)
+  const conTarjeta = !s.sinTarjeta;
+  const preciosCargados = ramoSel && typeof precioRamo === 'number' && (!conTarjeta || typeof CONFIG.precioTarjeta === 'number');
+  const total = preciosCargados ? precioRamo + (conTarjeta ? CONFIG.precioTarjeta : 0) : null;
+  const totalTxt = ramoSel ? plata(total) : '$ 0';
+  $('#res-total').textContent = totalTxt;
+  $('#res-detalle').textContent = ramoSel
+    ? ramoNombre + ' ' + plata(precioRamo) + (conTarjeta ? ' + tarjeta ' + plata(CONFIG.precioTarjeta) : ' · sin tarjeta')
+    : 'Elegí un ramo para ver el total';
+
+  // Mensaje de WhatsApp
+  const lineas = ['¡Hola! Quiero hacer un pedido de ramo para egresados.', ''];
+  lineas.push('Ramo: ' + (ramoSel ? ramoNombre + ' (' + plata(precioRamo) + ')' : '-'));
+  if (s.sinTarjeta) {
+    lineas.push('Tarjeta: sin tarjeta');
+  } else {
+    lineas.push('Tarjeta con dedicatoria (+ ' + plata(CONFIG.precioTarjeta) + ')');
+    lineas.push('Dedicatoria: ' + (s.msg ? '"' + s.msg + '"' : '(sin mensaje)'));
+    if (s.firma) lineas.push('De parte de: ' + s.firma);
+    // Link para la florería: abre la tarjeta ya escrita, lista para imprimir
+    if (s.msg) {
+      const datosTarjeta = new URLSearchParams({ m: s.msg, f: s.firma.trim() }).toString();
+      lineas.push('Tarjeta lista para imprimir: ' + new URL('tarjeta.html', location.href).href + '#' + datosTarjeta);
+    }
+  }
+  lineas.push('Retiro: ' + retiroTxt);
+  lineas.push('A nombre de: ' + cliente);
+  // Seña
+  const sena = total === null ? null : Math.round(total * CONFIG.porcentajeSena / 100);
+  const resto = total === null ? null : total - sena;
+  const senaTxt = ramoSel ? plata(sena) : '$ 0';
+  const restoTxt = ramoSel ? plata(resto) : '$ 0';
+  $('#res-sena').textContent = senaTxt;
+  $('#res-resto').textContent = restoTxt;
+  $('#modal-sena-monto').textContent = senaTxt;
+  $('#modal-total').textContent = totalTxt;
+  $('#modal-resto').textContent = restoTxt;
+
+  lineas.push('');
+  lineas.push('Total: ' + totalTxt);
+  lineas.push('Seña (' + CONFIG.porcentajeSena + '%): ' + senaTxt + ' — ya transferida, te mando el comprobante.');
+  lineas.push('Resto al retirar: ' + restoTxt);
+
+  const faltan = [];
+  if (!ramoSel) faltan.push('ramo');
+  if (!fechaOk) faltan.push('día');
+  if (!horaOk) faltan.push('horario');
+  if (!s.nombre.trim()) faltan.push('nombre');
+  if (!s.apellido.trim()) faltan.push('apellido');
+  const listo = faltan.length === 0;
+
+  const btnPedido = $('#btn-pedido');
+  const btnFalta = $('#btn-falta');
+  btnPedido.hidden = !listo;
+  btnFalta.hidden = listo;
+  $('#btn-enviar-final').href = waLink(lineas.join('\n'));
+  btnFalta.textContent = 'Completá: ' + (faltan.length > 1 ? faltan.slice(0, -1).join(', ') + ' y ' + faltan[faltan.length - 1] : faltan.join(''));
+}
+
+
+/* ---------- Cartel de la seña ---------- */
+document.querySelectorAll('.js-porcentaje').forEach((el) => { el.textContent = CONFIG.porcentajeSena + '%'; });
+$('#pago-alias').textContent = CONFIG.pago.alias;
+$('#pago-titular').textContent = CONFIG.pago.titular;
+$('#pago-banco').textContent = CONFIG.pago.banco;
+
+const modal = $('#modal-sena');
+const checkTransferi = $('#check-transferi');
+function marcarTransferi(si) {
+  checkTransferi.setAttribute('aria-pressed', String(si));
+  checkTransferi.querySelector('.check-caja').textContent = si ? '✓' : '';
+  $('#btn-enviar-final').hidden = !si;
+  $('#btn-enviar-falta').hidden = si;
+}
+$('#btn-pedido').addEventListener('click', () => {
+  marcarTransferi(false);
+  modal.showModal();
+});
+checkTransferi.addEventListener('click', () => marcarTransferi(checkTransferi.getAttribute('aria-pressed') !== 'true'));
+$('#modal-cerrar').addEventListener('click', () => modal.close());
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+const btnCopiar = $('#btn-copiar');
+btnCopiar.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(CONFIG.pago.alias);
+    btnCopiar.textContent = '✓ Copiado';
+    btnCopiar.classList.add('ok');
+  } catch (err) {
+    // Si el navegador no deja copiar, seleccionamos el alias para copiarlo a mano
+    const rango = document.createRange();
+    rango.selectNodeContents($('#pago-alias'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(rango);
+    btnCopiar.textContent = 'Copialo a mano';
+  }
+  setTimeout(() => { btnCopiar.textContent = 'Copiar alias'; btnCopiar.classList.remove('ok'); }, 2500);
+});
+
+/* ---------- Aparición al bajar ---------- */
+const aRevelar = document.querySelectorAll([
+  '.portada-texto > *', '.portada-foto',
+  '.paso-titulo', '.retiro-nota', '.ramo', '.paso .check', '#con-tarjeta > .campo', '.tarjeta-wrap',
+  '.col-retiro', '.datos .campo', '.paso > .nota', '.resumen',
+].join(','));
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-revelar');
+  aRevelar.forEach((el) => el.classList.add('revelar'));
+  const observador = new IntersectionObserver((entradas) => {
+    // Los que entran juntos aparecen de a uno, de arriba hacia abajo y de izquierda a derecha
+    entradas.filter((e) => e.isIntersecting)
+      .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+      .forEach((e, i) => {
+        e.target.style.transitionDelay = (i * 110) + 'ms';
+        e.target.classList.add('visible');
+        observador.unobserve(e.target);
+      });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  aRevelar.forEach((el) => observador.observe(el));
+}
+
+actualizar();
+</script>
+</body>
+</html>
